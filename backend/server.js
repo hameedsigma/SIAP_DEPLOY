@@ -35,12 +35,18 @@ app.use("/api/v1", apiRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(env.port, async () => {
-  console.log(`[API] Dapur Pejabat POS Backend berjalan di http://localhost:${env.port}`);
+app.listen(env.port, "0.0.0.0", async () => {
+  console.log(`[API] Dapur Pejabat POS Backend berjalan di port ${env.port}`);
   try {
     const db = await testConnection();
     console.log(`[DB]  Terhubung ke ${env.db.database}@${env.db.host}:${env.db.port} (${db.latencyMs}ms)`);
   } catch (err) {
-    console.warn(`[DB]  Belum terhubung ke MySQL (${err.code || err.message}). Pastikan MySQL di XAMPP sudah dijalankan.`);
+    const isLocal =
+      env.db.host === "127.0.0.1" ||
+      env.db.host === "localhost";
+    const hint = isLocal
+      ? "Pastikan MySQL / XAMPP sudah dijalankan secara lokal."
+      : "Periksa nilai DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME di environment variables Railway.";
+    console.warn(`[DB]  Gagal terhubung ke database (${err.code || err.message}). ${hint}`);
   }
 });
