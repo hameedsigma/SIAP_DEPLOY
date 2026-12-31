@@ -1,0 +1,12 @@
+# Nixpacks config untuk Railway — deploy backend/ dari monorepo
+[phases.setup]
+nixPkgs = ["nodejs_20"]
+
+[phases.install]
+cmds = ["cd backend && npm install --production"]
+
+[phases.build]
+cmds = []
+
+[start]
+cmd = "cd backend && node server.js"
