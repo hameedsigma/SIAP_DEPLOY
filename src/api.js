@@ -5,7 +5,10 @@
 // ============================================================
 
 export const API_BASE =
-  import.meta.env.VITE_API_URL || "http://localhost:3000/api/v1";
+  import.meta.env.VITE_API_URL ||
+  (typeof window !== "undefined" && window.location.origin
+    ? `${window.location.origin}/api/v1`
+    : "http://localhost:3000/api/v1");
 
 const TOKEN_KEY = "dp_auth_token";
 
