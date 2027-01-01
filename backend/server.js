@@ -37,6 +37,7 @@ app.use(errorHandler);
 
 app.listen(env.port, "0.0.0.0", async () => {
   console.log(`[API] Dapur Pejabat POS Backend berjalan di port ${env.port}`);
+  console.log(`[CORS] Origins diizinkan: ${env.corsOrigins.join(", ")}`);
   try {
     const db = await testConnection();
     console.log(`[DB]  Terhubung ke ${env.db.database}@${env.db.host}:${env.db.port} (${db.latencyMs}ms)`);
