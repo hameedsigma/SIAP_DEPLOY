@@ -26,5 +26,6 @@ export function errorHandler(err, _req, res, _next) {
   }
 
   console.error("[SERVER ERROR]", err?.code || err?.name || "Error", err?.message || err);
-  return fail(res, 500, "Terjadi kesalahan pada server.");
+  // Debug: tampilkan error detail di response (hapus setelah masalah teratasi)
+  return fail(res, 500, `[DEBUG] ${err?.code || err?.name}: ${err?.message}`);
 }
