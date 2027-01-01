@@ -1,10 +1,10 @@
 import dotenv from "dotenv";
 
-// dotenv hanya mengisi variabel yang BELUM ada di process.env.
-// Di Railway / Render, env var platform sudah tersedia sebelum proses
-// Node.js dimulai, sehingga nilai di file .env lokal tidak menimpa
-// konfigurasi produksi. File .env hanya dipakai saat development lokal.
-dotenv.config();
+// Hanya load .env di development lokal.
+// Di Railway/production, env var sudah diset di platform — dotenv tidak perlu jalan.
+if (process.env.NODE_ENV !== "production") {
+  dotenv.config();
+}
 
 export const env = {
   port: Number(process.env.PORT) || 3000,
