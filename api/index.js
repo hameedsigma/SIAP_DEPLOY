@@ -14,7 +14,14 @@ const app = express();
 
 const corsOptions = {
   origin: (origin, cb) => {
-    if (!origin || env.corsOrigins.includes(origin)) return cb(null, true);
+    // Izinkan: tanpa origin (curl/Postman), origin terdaftar, atau sesama domain vercel.app
+    if (
+      !origin ||
+      env.corsOrigins.includes(origin) ||
+      origin.endsWith(".vercel.app")
+    ) {
+      return cb(null, true);
+    }
     return cb(new Error(`Origin ${origin} tidak diizinkan CORS`), false);
   },
   credentials: true,
