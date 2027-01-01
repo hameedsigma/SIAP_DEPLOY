@@ -281,12 +281,7 @@ export default function PublicPage() {
               </p>
             </Card>
 
-            <Link
-              to="/admin"
-              className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-ink"
-            >
-              <ClipboardCheck size={14} /> Masuk workspace admin →
-            </Link>
+
           </div>
 
           {/* Right: form */}
