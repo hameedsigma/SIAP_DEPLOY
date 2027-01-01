@@ -17,17 +17,21 @@ if (
   console.warn("[SECURITY] JWT_SECRET produksi belum diganti! Set nilai acak yang kuat di .env.");
 }
 
+const corsOptions = {
+  origin: (origin, cb) => {
+    // Izinkan request tanpa origin (curl, Postman, same-origin) atau dari origin terdaftar
+    if (!origin || env.corsOrigins.includes(origin)) return cb(null, true);
+    return cb(new Error(`Origin ${origin} tidak diizinkan CORS`), false);
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
 app.use(helmet());
-app.use(
-  cors({
-    origin: (origin, cb) => {
-      // Izinkan request tanpa origin (curl, Postman, same-origin) atau dari origin terdaftar
-      if (!origin || env.corsOrigins.includes(origin)) return cb(null, true);
-      return cb(new Error(`Origin ${origin} tidak diizinkan CORS`), false);
-    },
-    credentials: true,
-  })
-);
+app.use(cors(corsOptions));
+// Tangani semua preflight OPTIONS request secara eksplisit
+app.options("*", cors(corsOptions));
 app.use(express.json({ limit: "5mb" })); // cukup untuk gambar QRIS base64 maks 2 MB
 app.use(morgan("dev"));
 
